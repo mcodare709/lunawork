@@ -1,6 +1,7 @@
 # Luna Worker
 
-A focused Codex project agent for evidence-based code review, unit testing, and systematic debugging.
+Luna-worker: A Codex subagent that uses Caveman to reduce reporting tokens for code review, testing, and debugging.
+> 一個使用 Caveman 壓縮回報、降低輸出 token 的 Codex 子代理。
 
 Configuration:
 
@@ -10,12 +11,12 @@ Configuration:
 - Default sandbox: `workspace-write`
 - Reporting style: Caveman `full`
 
-## Capabilities
 
-- Review code for correctness, security, regressions, concurrency, error handling, and missing test coverage.
-- Create and run focused, deterministic unit tests for happy paths, edge cases, and regressions.
-- Reproduce failures, gather evidence, identify root cause, apply the smallest authorized fix, and rerun relevant verification.
-- Report findings, changes, verification evidence, and blockers.
+## Caveman Reporting
+
+Luna Worker uses the project [Caveman skill](.agents/skills/caveman/SKILL.md) at `full` intensity for status updates and final reports. Caveman uses compressed, technically precise wording to reduce report/output tokens by removing filler and shortening status updates.
+
+Caveman reduces visible output only; it does not guarantee lower total task-token use. Delegating work to subagents can still add reasoning and context tokens. Caveman affects concise reporting only: it must not alter code, commands, file paths, API names, symbols, or exact error strings. Luna Worker uses normal clear language for security warnings, destructive confirmations, and multi-step instructions where compressed wording could be ambiguous.
 
 ## Project Structure
 
@@ -74,11 +75,6 @@ $luna-worker Reproduce the intermittent checkout failure, gather evidence, ident
 
 You can also find and invoke the skill through `/skills` by selecting `luna-worker`.
 
-## Caveman Reporting
-
-Luna Worker uses the project [Caveman skill](.agents/skills/caveman/SKILL.md) at `full` intensity for status updates and final reports.
-
-Caveman affects concise reporting only. It must not alter code, commands, file paths, API names, symbols, or exact error strings. Luna Worker uses normal clear language for security warnings, destructive confirmations, and multi-step instructions where compressed wording could be ambiguous.
 
 ## Permissions
 
@@ -104,10 +100,6 @@ python "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .ag
 python "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .agents\skills\caveman
 ```
 
-## License
-
-[MIT](LICENSE)
-
 ## Paste-Ready Codex Action
 
 ```text
@@ -122,3 +114,12 @@ Requirements:
 
 Task: Replace this line with the concrete task for Luna Worker.
 ```
+
+## License
+
+[MIT](LICENSE) 
+### If u like, get me the star.
+
+##  Credits
+
+Caveman reporting method and skill: [caveman](.agents/skills/caveman/SKILL.md). It favors terse, technically accurate output to reduce report/output tokens where clarity remains intact.
