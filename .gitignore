@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+
+# Local Codex runtime state
+work/
+outputs/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Local secrets
+.env
+.env.*
+auth.json
