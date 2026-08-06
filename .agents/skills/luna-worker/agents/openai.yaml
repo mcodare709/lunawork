@@ -1,4 +1,0 @@
-interface:
-  display_name: "Luna Worker"
-  short_description: "Delegate reviews, tests, and debugging"
-  default_prompt: "Use $luna-worker to review, test, or debug the requested code."

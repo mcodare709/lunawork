@@ -5,18 +5,18 @@ subagent-worker: A Codex subagent that uses Caveman to reduce reporting tokens f
 
 Configuration:
 
-- Agents: `luna_worker` (review/tests), `luna_worker_debug` (root-cause debugging)
+- Agents: `subagent_worker` (review/tests), `subagent_worker_debug` (root-cause debugging)
 - Model: `gpt-5.6-luna` (both agents)
-- Reasoning effort: `high` for `luna_worker`, `max` for `luna_worker_debug`
+- Reasoning effort: `high` for `subagent_worker`, `max` for `subagent_worker_debug`
 - Default sandbox: `workspace-write`
 - Reporting style: Caveman `full`
 
 
 ## Caveman Reporting
 
-Luna Worker uses the project [Caveman skill](.agents/skills/caveman/SKILL.md) at `full` intensity for status updates and final reports. See [`.agents/skills/caveman/README.md`](.agents/skills/caveman/README.md) for what it does, the intensity levels, and examples.
+Subagent Worker uses the project [Caveman skill](.agents/skills/caveman/SKILL.md) at `full` intensity for status updates and final reports. See [`.agents/skills/caveman/README.md`](.agents/skills/caveman/README.md) for what it does, the intensity levels, and examples.
 
-Note: Caveman reduces visible output only — it does not guarantee lower total task-token use, since delegating work to subagents can still add reasoning and context tokens. The biggest token lever for Luna Worker is `model_reasoning_effort`, tiered across `.codex/agents/luna-worker.toml` (`high`) and `.codex/agents/luna-worker-debug.toml` (`max`) — not report formatting.
+Note: Caveman reduces visible output only — it does not guarantee lower total task-token use, since delegating work to subagents can still add reasoning and context tokens. The biggest token lever for Subagent Worker is `model_reasoning_effort`, tiered across `.codex/agents/subagent-worker.toml` (`high`) and `.codex/agents/subagent-worker-debug.toml` (`max`) — not report formatting.
 
 ## Project Structure
 
@@ -24,11 +24,11 @@ Note: Caveman reduces visible output only — it does not guarantee lower total 
 .
 ├── .codex/
 │   └── agents/
-│       ├── luna-worker.toml
-│       └── luna-worker-debug.toml
+│       ├── subagent-worker.toml
+│       └── subagent-worker-debug.toml
 ├── .agents/
 │   └── skills/
-│       ├── luna-worker/
+│       ├── subagent-worker/
 │       │   ├── SKILL.md
 │       │   └── agents/openai.yaml
 │       └── caveman/
@@ -52,7 +52,7 @@ enabled = true
 
 Restart Codex after changing the configuration if the agent or skills do not appear.
 
-> ⚠️ **Check your Codex multi-agent surface.** On the v2 spawn surface (default for `gpt-5.6-sol` / `gpt-5.6-terra`, or when `features.multi_agent_v2` is enabled), `hide_spawn_agent_metadata` defaults to `true`. That hides the `model`/`model_reasoning_effort` fields from the spawning agent, so a spawned `luna_worker` or `luna_worker_debug` may silently inherit your current session's model/effort instead of the values pinned in their `.toml` files. Verify by asking Codex which model/effort a spawned agent actually used. If it's not `gpt-5.6-luna` at the expected effort, add this to `~/.codex/config.toml` and restart:
+> ⚠️ **Check your Codex multi-agent surface.** On the v2 spawn surface (default for `gpt-5.6-sol` / `gpt-5.6-terra`, or when `features.multi_agent_v2` is enabled), `hide_spawn_agent_metadata` defaults to `true`. That hides the `model`/`model_reasoning_effort` fields from the spawning agent, so a spawned `subagent_worker` or `subagent_worker_debug` may silently inherit your current session's model/effort instead of the values pinned in their `.toml` files. Verify by asking Codex which model/effort a spawned agent actually used. If it's not `gpt-5.6-luna` at the expected effort, add this to `~/.codex/config.toml` and restart:
 >
 > ```toml
 > [features.multi_agent_v2]
@@ -64,27 +64,27 @@ Restart Codex after changing the configuration if the agent or skills do not app
 
 ## Use
 
-Request Luna Worker through the `$luna-worker` skill.
+Request Subagent Worker through the `$subagent-worker` skill.
 
 Code review:
 
 ```text
-$luna-worker Review current branch against main. Return severity-ranked findings with precise file and line references, plus missing test coverage.
+$subagent-worker Review current branch against main. Return severity-ranked findings with precise file and line references, plus missing test coverage.
 ```
 
 Unit testing:
 
 ```text
-$luna-worker Add focused deterministic unit tests for the payment service. Run the narrowest relevant test command and report exact results.
+$subagent-worker Add focused deterministic unit tests for the payment service. Run the narrowest relevant test command and report exact results.
 ```
 
 Debugging:
 
 ```text
-$luna-worker Reproduce the intermittent checkout failure, gather evidence, identify root cause, make the smallest authorized fix, and rerun relevant verification.
+$subagent-worker Reproduce the intermittent checkout failure, gather evidence, identify root cause, make the smallest authorized fix, and rerun relevant verification.
 ```
 
-You can also find and invoke the skill through `/skills` by selecting `luna-worker`.
+You can also find and invoke the skill through `/skills` by selecting `subagent-worker`.
 
 
 ## Permissions
@@ -97,7 +97,7 @@ You can also find and invoke the skill through `/skills` by selecting `luna-work
 
 ## Limits
 
-- Luna Worker handles one bounded software-quality task at a time.
+- Subagent Worker handles one bounded software-quality task at a time.
 - It should not claim success without fresh verification.
 - It should avoid style-only review comments unless they conceal a real defect.
 - If blocked, it must state the missing evidence or permission and provide actionable next steps.
@@ -109,21 +109,21 @@ Validate the bundled skills with:
 **Windows (PowerShell):**
 
 ```powershell
-python "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .agents\skills\luna-worker
+python "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .agents\skills\subagent-worker
 python "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .agents\skills\caveman
 ```
 
 **macOS/Linux:**
 
 ```bash
-python "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/luna-worker
+python "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/subagent-worker
 python "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/caveman
 ```
 
 ## Paste-Ready Codex Action
 
 ```text
-Use the `$luna-worker` skill to delegate one bounded software-quality task — the skill selects `luna_worker` for review/tests or `luna_worker_debug` for root-cause debugging.
+Use the `$subagent-worker` skill to delegate one bounded software-quality task — the skill selects `subagent_worker` for review/tests or `subagent_worker_debug` for root-cause debugging.
 
 Requirements:
 1. Use the project Caveman skill at `full` intensity for status and final responses.
@@ -132,7 +132,7 @@ Requirements:
 4. Return a verdict or root cause, findings or changes, verification evidence, and remaining risks or blockers.
 5. Do not claim success without fresh verification.
 
-Task: Replace this line with the concrete task for Luna Worker.
+Task: Replace this line with the concrete task for Subagent Worker.
 ```
 
 ## License
