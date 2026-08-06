@@ -1,4 +1,4 @@
-# subagent Worker
+# Subagent Worker
 
 subagent-worker: A Codex subagent that uses Caveman to reduce reporting tokens for code review, testing, and debugging.
 > 一個使用 Caveman 壓縮回報、降低輸出 token 的 Codex 子代理。
